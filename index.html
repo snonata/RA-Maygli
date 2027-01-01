@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кіплінг &quot;Мауглі&quot; · Робочий аркуш, 5 клас</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%234f5b27%22%20d%3D%22M6%203h14l7%207v19H6zm4%2011v3h12v-3zm0%206v3h12v-3z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{
+  --ink:#222a35; --muted:#596273; --blue:#1d4e89; --blue-soft:#ebf2fa;
+  --terra:#a94a24; --terra-soft:#fbf1e9; --paper:#fffdf9; --bg:#ede6da; --line:#ded4c4;
+  --ok:#17703f; --ok-soft:#e7f5ed; --bad:#b3261e; --bad-soft:#fcecea;
+  --blue-dark:#163e6e; --blue-line:#9fb6d3; --title:#1d4e89; --edge:#1d4e89;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;padding:0 12px 32px;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+.sheet{max-width:820px;margin:20px auto 16px;padding:28px 40px 32px;background:var(--paper);
+  border:1px solid var(--line);border-top:6px solid var(--edge);border-radius:12px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0}
+p{margin:0 0 10px}
+
+/* Шапка */
+.eyebrow{margin:0 0 6px;color:var(--terra);font-size:13px;font-weight:700;text-transform:uppercase}
+h1{color:var(--title);font-size:30px}
+.divider{display:block;max-width:100%;height:auto;margin:12px 0 14px}
+.hero img{display:block;max-width:100%;height:auto;border-radius:10px}
+.hero-banner{margin-bottom:16px}
+.hero-banner img{margin:0 auto}
+.head-row{display:flex;align-items:flex-start;gap:20px}
+.head-text{flex:1;min-width:0}
+.hero-side{flex:none;max-width:35%}
+.intro p:last-child{margin-bottom:0}
+.student{display:grid;grid-template-columns:minmax(0,1fr) 90px 170px;gap:12px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field-title{font-size:13px;font-weight:700;color:var(--muted)}
+
+/* Поля */
+input[type=text],input[type=date],select,textarea{font:inherit;color:var(--ink);background:#fff;
+  border:1px solid #bdb29f;border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+input[type=date]{min-height:42px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid #e2a11c;outline-offset:2px}
+
+/* Завдання */
+.task{margin-top:30px}
+.task-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;
+  padding-bottom:8px;margin-bottom:14px;border-bottom:2px solid var(--line)}
+h2{font-size:20px}
+h2 .num{color:var(--terra)}
+.badge{font-size:13px;font-weight:700;white-space:nowrap;padding:2px 10px;border-radius:99px;
+  border:1px solid var(--line);color:var(--muted);background:#fff}
+.badge.scored{border-color:var(--blue);color:var(--blue)}
+.task-tip{color:var(--muted);font-size:14px}
+.missing{outline:2px dashed #d08a00;outline-offset:4px;border-radius:6px}
+
+/* Завдання 1 */
+.q{margin-bottom:18px}
+.q-text{font-weight:700;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative;display:flex;align-items:flex-start;gap:10px;padding:8px 10px;background:#fff;
+  border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.bubble{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border:2px solid #8b95a7;border-radius:50%;color:var(--muted);font-size:13px;font-weight:700;line-height:1}
+.opt-body{display:flex;flex-direction:column;padding-top:1px;min-width:0}
+.opt:hover{border-color:var(--blue-line)}
+.opt.selected{border-color:var(--blue);background:var(--blue-soft)}
+.opt.selected .bubble{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt input:focus-visible + .bubble{outline:3px solid #e2a11c;outline-offset:2px}
+.opt.ok{border:2px solid var(--ok);background:var(--ok-soft);padding:7px 9px}
+.opt.bad{border:2px solid var(--bad);background:var(--bad-soft);padding:7px 9px}
+.tag{font-size:12px;font-weight:700}
+.opt.ok .tag{color:var(--ok)}
+.opt.bad .tag{color:var(--bad)}
+.verdict{font-size:13px;font-weight:700}
+.verdict.ok{color:var(--ok)}
+.verdict.bad{color:var(--bad)}
+.q > .verdict{display:block;margin-top:6px}
+
+/* Завдання 2 */
+.bank{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;padding:10px 12px;
+  border:1px dashed var(--terra);border-radius:10px;background:var(--terra-soft)}
+.bank-title{font-weight:700;font-size:14px}
+.chip{padding:1px 10px;background:#fff;border:1px solid var(--line);border-radius:99px;font-size:15px}
+.chip.used{opacity:.45}
+.cloze{line-height:2.7}
+.nb{white-space:nowrap}
+.gap sup{color:var(--terra);font-weight:700;margin-right:3px}
+.gap select{width:auto;max-width:100%;padding:3px 6px;color:var(--blue);font-weight:700;background:var(--blue-soft);
+  border:0;border-bottom:2px solid var(--blue);border-radius:6px 6px 0 0}
+.gap .verdict{margin-left:4px}
+.gap.is-ok select{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.gap.is-bad select{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+
+/* Завдання 3 */
+.defs{list-style:none;margin:0 0 8px;padding:10px 14px;background:var(--blue-soft);border-radius:10px}
+.defs li{display:flex;gap:10px;padding:2px 0}
+.defs b{flex:none;width:16px;color:var(--blue)}
+.match-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 12px;align-items:center;
+  padding:9px 0;border-bottom:1px dashed var(--line)}
+.term{font-weight:700}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.pick select{flex:1 1 0}
+.match-row.is-ok select{border:2px solid var(--ok);background:var(--ok-soft)}
+.match-row.is-bad select{border:2px solid var(--bad);background:var(--bad-soft)}
+
+/* Завдання 4 */
+.problem{margin-bottom:12px;padding:12px 16px;background:var(--terra-soft);border-left:4px solid var(--terra);border-radius:0 10px 10px 0}
+.problem p:last-child{margin-bottom:0}
+.hint{font-size:14px;color:var(--muted)}
+textarea{display:block;min-height:200px;resize:vertical;line-height:1.6}
+
+/* Кнопки та результат */
+.check-row{margin-top:26px;text-align:center}
+.btn{font:inherit;font-weight:700;cursor:pointer;min-height:46px;padding:10px 18px;
+  color:var(--blue);background:#fff;border:2px solid var(--blue);border-radius:10px}
+.btn:hover{background:var(--blue-soft)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-primary{color:#fff;background:var(--blue);font-size:17px;padding:11px 28px}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-ghost{color:var(--muted);border-color:#bdb29f;background:transparent}
+.btn-ghost.armed{color:var(--bad);border-color:var(--bad)}
+.check-note{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.result{margin-top:18px;padding:14px 20px;background:var(--blue-soft);border:2px solid var(--blue);border-radius:12px}
+.result p{margin:0 0 4px}
+.result p:last-child{margin:0}
+.result-title{font-family:Georgia,"Times New Roman",serif;font-size:21px}
+.result.stale{border-style:dashed;text-align:center}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:820px;margin:0 auto}
+.actions-note{flex-basis:100%;margin:4px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:20px;z-index:10;width:max-content;max-width:calc(100% - 32px);
+  padding:12px 16px;color:#fff;background:#1f2733;border-radius:10px;font-size:15px;text-align:center;
+  opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:.25s}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* «Паперові» копії відповідей: видно лише на друці та в PNG */
+.mirror,.paper-only{display:none}
+.mirror{min-height:1.5em;border-bottom:1px solid #777;overflow-wrap:anywhere}
+.field .mirror{width:100%;font-weight:700;padding:2px 0}
+.gap .mirror{min-width:130px;padding:0 6px;text-align:center;font-weight:700;color:var(--blue);line-height:1.4}
+.pick .mirror{flex:1 1 0;min-width:0;font-weight:700}
+.pick .mirror.empty{flex:0 0 70px}
+.mirror-essay{width:100%;padding:10px 14px;border:1px solid #999;border-radius:8px;white-space:pre-wrap;line-height:1.7}
+.mirror-essay.empty{padding:0;border:0}
+.mirror-essay i{display:block;height:8mm;border-bottom:1px solid #aaa}
+.teacher{margin-top:20px;font-size:14px}
+
+@media screen and (max-width:620px){
+  body{padding:0 0 24px}
+  .sheet{margin:0 0 14px;padding:18px 16px 24px;border-width:6px 0 1px;border-radius:0}
+  h1{font-size:23px}
+  .student{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .field-name{grid-column:1 / -1}
+  .opts{grid-template-columns:1fr}
+  .match-row{grid-template-columns:1fr}
+  /* на телефоні дублюємо вибране визначення повністю під списком */
+  .pick .mirror:not(.empty){display:block;order:1;flex:1 0 100%;border:0;font-weight:400;font-size:14px;color:var(--muted)}
+  .actions{flex-direction:column;padding:0 16px}
+  .head-row{flex-direction:column;gap:12px}
+  .hero-side{order:-1;align-self:center;max-width:100%}
+  .hero-side img{width:auto;max-height:180px}
+  .actions-note{flex-basis:auto}
+}
+
+/* ===== Вигляд для PNG ===== */
+.exporting body{padding:0;background:#fff}
+.exporting .sheet{width:794px;max-width:794px;margin:0;border-width:6px 0 0;border-radius:0}
+.exporting .control,.exporting .opt input,.exporting .screen-only,.exporting [data-html2canvas-ignore]{display:none !important}
+.exporting .mirror{display:inline-block}
+.exporting .mirror-essay,.exporting .paper-only{display:block}
+.exporting .chip.used{opacity:1}
+.exporting .missing{outline:0}
+
+/* ===== Друк / PDF (A4) ===== */
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{margin:0;padding:0;background:#fff}
+  body{color:#000;font-size:10.5pt;line-height:1.38}
+  .print\:hidden,.toast,.screen-only,.control,.opt input{display:none !important}
+  .mirror{display:inline-block}
+  .mirror-essay,.paper-only{display:block}
+  .sheet{max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#fff}
+  .eyebrow{font-size:9pt;margin-bottom:2px}
+  h1{font-size:17pt}
+  h2{font-size:12.5pt}
+  p{margin-bottom:5px}
+  .divider{width:200px;margin:5px 0 6px}
+  .hero img{width:auto;max-height:36mm}
+  .hero-banner{margin-bottom:6px}
+  .hero-side{max-width:40mm}
+  .student{grid-template-columns:minmax(0,1fr) 70px 110px;margin-top:8px}
+  .field{gap:0}
+  .field-title{font-size:8.5pt}
+  .task{margin-top:13px}
+  .task-head{margin-bottom:7px;padding-bottom:3px;break-after:avoid}
+  .badge{font-size:8.5pt;padding:0 8px}
+  .task-tip{font-size:9pt;margin-bottom:4px}
+  .q,.match-row,.essay-block,.result,.teacher,.bank,.defs{break-inside:avoid}
+  .q{margin-bottom:4px}
+  #task2,.task[data-type="gap"]{break-inside:avoid}
+  .q-text{margin-bottom:2px}
+  .opts{gap:1px 10px}
+  .opt,.opt.selected{padding:1px 4px;gap:7px;background:#fff;border:1px solid transparent;border-radius:6px}
+  .bubble{width:17px;height:17px;border-width:1.5px;font-size:8pt;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .opt.selected .bubble{background:#1d2b3f;border-color:#1d2b3f;color:#fff}
+  .opt.selected .opt-text{font-weight:700}
+  .opt.ok{padding:1px 4px;background:#fff;border:1px solid var(--ok)}
+  .opt.bad{padding:1px 4px;background:#fff;border:1px solid var(--bad)}
+  .tag,.verdict{font-size:8.5pt}
+  .opt-body{flex-direction:row;flex-wrap:wrap;column-gap:6px;align-items:baseline;padding-top:0}
+  .bank{margin-bottom:5px;padding:4px 8px;background:#fff;gap:5px}
+  .chip,.chip.used{opacity:1;font-size:9.5pt;padding:0 7px}
+  .bank-title{font-size:9.5pt}
+  .cloze{line-height:1.8}
+  .gap .mirror{min-width:110px;color:#000}
+  .defs{margin-bottom:3px;padding:4px 10px;background:#fff;border:1px solid #bbb}
+  .defs li{padding:0}
+  .match-row{grid-template-columns:120px minmax(0,1fr);padding:3px 0}
+  .problem{margin-bottom:6px;padding:5px 10px;background:#fff}
+  .hint{font-size:9pt}
+  .mirror-essay{padding:6px 10px;line-height:1.55}
+  .result{margin-top:12px;padding:6px 12px;background:#fff;border-width:1.5px}
+  .result p{margin:0}
+  .result-title{font-size:12.5pt}
+  .teacher{margin-top:12px;font-size:10pt}
+}
+:root{--blue:#4f5b27;--blue-soft:#f1f2e3;--blue-line:#bcc394;--blue-dark:#3a431b;--terra:#9c4a2a;--terra-soft:#fbf0e8;--paper:#fffdf6;--bg:#ebe7d8;--line:#ded7bd;--title:#4f5b27;--edge:#7d8a45}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body data-id="kiplinh-mauhli-oxm0h0" data-short="Кіплінг_Мауглі" data-theme="literature" data-theme-choice="auto">
+
+<main class="sheet" id="sheet">
+<header>
+<p class="eyebrow">Зарубіжна література · 5 клас · Робочий аркуш</p>
+<h1>Кіплінг &quot;Мауглі&quot;</h1>
+<img class="divider" alt="" width="300" height="28" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%2228%22%20viewBox%3D%220%200%20300%2028%22%3E%3Cpath%20stroke%3D%22%237d8a45%22%20stroke-width%3D%221.4%22%20d%3D%22M10%2018H120M180%2018H290%22%2F%3E%3Cg%20fill%3D%22%239c4a2a%22%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2218%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%22292%22%20cy%3D%2218%22%20r%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M124%2014l4%204-4%204-4-4zM176%2014l4%204-4%204-4-4z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23fffdf6%22%20stroke%3D%22%234f5b27%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%20d%3D%22M150%2013C145%2010%20138%209%20132%2011V24C138%2022.500%20145%2023.500%20150%2026C155%2023.500%20162%2022.500%20168%2024V11C162%209%20155%2010%20150%2013V26%22%2F%3E%3Cpath%20fill%3D%22%239c4a2a%22%20d%3D%22M153%2016C154%208%20162%202%20175%201C173%209%20167%2015%20156%2016Z%22%2F%3E%3Cpath%20stroke%3D%22%239c4a2a%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20d%3D%22M149%2021L156%2014%22%2F%3E%3Cpath%20stroke%3D%22%23fbf0e8%22%20stroke-width%3D%22.9%22%20fill%3D%22none%22%20d%3D%22M155%2015C160%2010%20165%206%20172%203%22%2F%3E%3C%2Fsvg%3E">
+<div class="intro">
+<p>Вирушай у захопливу подорож джунглями! Пригадай прочитане, виконай завдання та вислови власну думку.</p>
+<p class="screen-only">Впиши своє прізвище, виконай завдання, натисни «Перевірити тестові завдання», а потім збережи роботу та надішли вчителю. Успіхів!</p>
+</div>
+<div class="student">
+<label class="field field-name"><span class="field-title">Прізвище та ім’я учня</span><input class="control" id="studentName" type="text" maxlength="60" autocomplete="off"></label>
+<label class="field"><span class="field-title">Клас</span><input class="control" id="studentClass" type="text" value="5" maxlength="6" autocomplete="off"></label>
+<label class="field"><span class="field-title">Дата</span><input class="control" id="workDate" type="date" autocomplete="off"></label>
+</div>
+</header>
+<noscript><p><b>Увімкни JavaScript, щоб перевіряти відповіді та зберігати роботу.</b></p></noscript>
+
+<section class="task" data-type="test" data-n="1">
+<div class="task-head">
+<h2><span class="num">Завдання 1.</span> <span class="task-title">Обери одну правильну відповідь</span></h2>
+<span class="badge" data-score="1">6 балів</span>
+</div>
+<div class="q" role="radiogroup" aria-labelledby="t1q0t" data-answer="Б">
+<p class="q-text" id="t1q0t">1. Хто прийняв маленького Мауглі у свою родину?</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="t1q0" value="А" autocomplete="off"><span class="bubble">А</span><span class="opt-body"><span class="opt-text">Ведмеді</span></span></label>
+<label class="opt"><input type="radio" name="t1q0" value="Б" autocomplete="off"><span class="bubble">Б</span><span class="opt-body"><span class="opt-text">Вовки</span></span></label>
+<label class="opt"><input type="radio" name="t1q0" value="В" autocomplete="off"><span class="bubble">В</span><span class="opt-body"><span class="opt-text">Мавпи</span></span></label>
+<label class="opt"><input type="radio" name="t1q0" value="Г" autocomplete="off"><span class="bubble">Г</span><span class="opt-body"><span class="opt-text">Тигри</span></span></label>
+</div>
+</div>
+<div class="q" role="radiogroup" aria-labelledby="t1q1t" data-answer="Г">
+<p class="q-text" id="t1q1t">2. Що означає ім’я Мауглі у творі Кіплінга?</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="t1q1" value="А" autocomplete="off"><span class="bubble">А</span><span class="opt-body"><span class="opt-text">Сміливець</span></span></label>
+<label class="opt"><input type="radio" name="t1q1" value="Б" autocomplete="off"><span class="bubble">Б</span><span class="opt-body"><span class="opt-text">Вовченя</span></span></label>
+<label class="opt"><input type="radio" name="t1q1" value="В" autocomplete="off"><span class="bubble">В</span><span class="opt-body"><span class="opt-text">Мисливець</span></span></label>
+<label class="opt"><input type="radio" name="t1q1" value="Г" autocomplete="off"><span class="bubble">Г</span><span class="opt-body"><span class="opt-text">Жабеня</span></span></label>
+</div>
+</div>
+<div class="q" role="radiogroup" aria-labelledby="t1q2t" data-answer="А">
+<p class="q-text" id="t1q2t">3. Хто був ватажком вовчої зграї?</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="t1q2" value="А" autocomplete="off"><span class="bubble">А</span><span class="opt-body"><span class="opt-text">Акела</span></span></label>
+<label class="opt"><input type="radio" name="t1q2" value="Б" autocomplete="off"><span class="bubble">Б</span><span class="opt-body"><span class="opt-text">Шер-Хан</span></span></label>
+<label class="opt"><input type="radio" name="t1q2" value="В" autocomplete="off"><span class="bubble">В</span><span class="opt-body"><span class="opt-text">Табакі</span></span></label>
+<label class="opt"><input type="radio" name="t1q2" value="Г" autocomplete="off"><span class="bubble">Г</span><span class="opt-body"><span class="opt-text">Рама</span></span></label>
+</div>
+</div>
+<div class="q" role="radiogroup" aria-labelledby="t1q3t" data-answer="В">
+<p class="q-text" id="t1q3t">4. Що мешканці джунглів називали Червоною Квіткою?</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="t1q3" value="А" autocomplete="off"><span class="bubble">А</span><span class="opt-body"><span class="opt-text">Тропічну рослину</span></span></label>
+<label class="opt"><input type="radio" name="t1q3" value="Б" autocomplete="off"><span class="bubble">Б</span><span class="opt-body"><span class="opt-text">Сонце</span></span></label>
+<label class="opt"><input type="radio" name="t1q3" value="В" autocomplete="off"><span class="bubble">В</span><span class="opt-body"><span class="opt-text">Вогонь</span></span></label>
+<label class="opt"><input type="radio" name="t1q3" value="Г" autocomplete="off"><span class="bubble">Г</span><span class="opt-body"><span class="opt-text">Коштовний камінь</span></span></label>
+</div>
+</div>
+<div class="q" role="radiogroup" aria-labelledby="t1q4t" data-answer="Б">
+<p class="q-text" id="t1q4t">5. Що забороняв Закон Джунглів?</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="t1q4" value="А" autocomplete="off"><span class="bubble">А</span><span class="opt-body"><span class="opt-text">Навчати дитинчат полювати</span></span></label>
+<label class="opt"><input type="radio" name="t1q4" value="Б" autocomplete="off"><span class="bubble">Б</span><span class="opt-body"><span class="opt-text">Полювати на людину</span></span></label>
+<label class="opt"><input type="radio" name="t1q4" value="В" autocomplete="off"><span class="bubble">В</span><span class="opt-body"><span class="opt-text">Допомагати іншим тваринам</span></span></label>
+<label class="opt"><input type="radio" name="t1q4" value="Г" autocomplete="off"><span class="bubble">Г</span><span class="opt-body"><span class="opt-text">Збиратися на раду</span></span></label>
+</div>
+</div>
+<div class="q" role="radiogroup" aria-labelledby="t1q5t" data-answer="Г">
+<p class="q-text" id="t1q5t">6. Як Мауглі вдалося перемогти Шер-Хана?</p>
+<div class="opts">
+<label class="opt"><input type="radio" name="t1q5" value="А" autocomplete="off"><span class="bubble">А</span><span class="opt-body"><span class="opt-text">Він заманив тигра в печеру.</span></span></label>
+<label class="opt"><input type="radio" name="t1q5" value="Б" autocomplete="off"><span class="bubble">Б</span><span class="opt-body"><span class="opt-text">Він спіймав тигра в сітку.</span></span></label>
+<label class="opt"><input type="radio" name="t1q5" value="В" autocomplete="off"><span class="bubble">В</span><span class="opt-body"><span class="opt-text">Він вигнав тигра за допомогою вогню.</span></span></label>
+<label class="opt"><input type="radio" name="t1q5" value="Г" autocomplete="off"><span class="bubble">Г</span><span class="opt-body"><span class="opt-text">Він використав стадо буйволів.</span></span></label>
+</div>
+</div>
+</section>
+
+<section class="task" data-type="gap" data-n="2">
+<div class="task-head">
+<h2><span class="num">Завдання 2.</span> <span class="task-title">Заповни пропуски</span></h2>
+<span class="badge" data-score="2">6 балів</span>
+</div>
+<p class="task-tip">Обери для кожного пропуску слово з банку слів. Два слова в ньому зайві.</p>
+<div class="bank"><span class="bank-title">Банк слів:</span>
+<span class="chip">Бандар-Логи</span>
+<span class="chip">шуліка</span>
+<span class="chip">Багіра</span>
+<span class="chip">Каа</span>
+<span class="chip">болото</span>
+<span class="chip">руїни</span>
+<span class="chip">Балу</span>
+<span class="chip">папуга</span>
+</div>
+<p class="cloze">Одного разу Мауглі викрали мавпи — <span class="gap" data-answer="Бандар-Логи"><span class="nb"><sup>1</sup><select class="control" aria-label="Пропуск 1"><option value="">обери…</option><option value="Бандар-Логи">Бандар-Логи</option><option value="шуліка">шуліка</option><option value="Багіра">Багіра</option><option value="Каа">Каа</option><option value="болото">болото</option><option value="руїни">руїни</option><option value="Балу">Балу</option><option value="папуга">папуга</option></select></span></span>. Звістку про викрадення допоміг передати <span class="gap" data-answer="шуліка"><span class="nb"><sup>2</sup><select class="control" aria-label="Пропуск 2"><option value="">обери…</option><option value="Бандар-Логи">Бандар-Логи</option><option value="шуліка">шуліка</option><option value="Багіра">Багіра</option><option value="Каа">Каа</option><option value="болото">болото</option><option value="руїни">руїни</option><option value="Балу">Балу</option><option value="папуга">папуга</option></select></span></span>. Місцем полону хлопчика стали <span class="gap" data-answer="руїни"><span class="nb"><sup>3</sup><select class="control" aria-label="Пропуск 3"><option value="">обери…</option><option value="Бандар-Логи">Бандар-Логи</option><option value="шуліка">шуліка</option><option value="Багіра">Багіра</option><option value="Каа">Каа</option><option value="болото">болото</option><option value="руїни">руїни</option><option value="Балу">Балу</option><option value="папуга">папуга</option></select></span></span> стародавнього міста. На допомогу Мауглі поспішили його друзі: ведмідь <span class="gap" data-answer="Балу"><span class="nb"><sup>4</sup><select class="control" aria-label="Пропуск 4"><option value="">обери…</option><option value="Бандар-Логи">Бандар-Логи</option><option value="шуліка">шуліка</option><option value="Багіра">Багіра</option><option value="Каа">Каа</option><option value="болото">болото</option><option value="руїни">руїни</option><option value="Балу">Балу</option><option value="папуга">папуга</option></select></span></span> та чорна пантера <span class="gap" data-answer="Багіра"><span class="nb"><sup>5</sup><select class="control" aria-label="Пропуск 5"><option value="">обери…</option><option value="Бандар-Логи">Бандар-Логи</option><option value="шуліка">шуліка</option><option value="Багіра">Багіра</option><option value="Каа">Каа</option><option value="болото">болото</option><option value="руїни">руїни</option><option value="Балу">Балу</option><option value="папуга">папуга</option></select></span></span>. Важливу роль у порятунку хлопчика відіграв могутній пітон <span class="gap" data-answer="Каа"><span class="nb"><sup>6</sup><select class="control" aria-label="Пропуск 6"><option value="">обери…</option><option value="Бандар-Логи">Бандар-Логи</option><option value="шуліка">шуліка</option><option value="Багіра">Багіра</option><option value="Каа">Каа</option><option value="болото">болото</option><option value="руїни">руїни</option><option value="Балу">Балу</option><option value="папуга">папуга</option></select></span></span>.</p>
+</section>
+
+<section class="task" data-type="match" data-n="3">
+<div class="task-head">
+<h2><span class="num">Завдання 3.</span> <span class="task-title">Установи відповідність</span></h2>
+<span class="badge" data-score="3">5 балів</span>
+</div>
+<p class="task-tip">До кожного поняття добери визначення. Одне визначення зайве.</p>
+<ul class="defs">
+<li data-letter="А"><b>А</b><span class="def-text">Розмова двох або кількох персонажів.</span></li>
+<li data-letter="Б"><b>Б</b><span class="def-text">Опис зовнішності персонажа.</span></li>
+<li data-letter="В"><b>В</b><span class="def-text">Те, про що розповідається у творі.</span></li>
+<li data-letter="Г"><b>Г</b><span class="def-text">Зображення природи в художньому творі.</span></li>
+<li data-letter="Д"><b>Д</b><span class="def-text">Невеликий прозовий твір про одну або кілька подій із життя персонажів.</span></li>
+<li data-letter="Е"><b>Е</b><span class="def-text">Основна думка художнього твору.</span></li>
+</ul>
+<div class="match-row" data-answer="Д"><span class="term">1. Оповідання</span><span class="pick"><select class="control" aria-label="Оповідання"><option value="">обери…</option><option value="А">А — Розмова двох або кількох персонажів.</option><option value="Б">Б — Опис зовнішності персонажа.</option><option value="В">В — Те, про що розповідається у творі.</option><option value="Г">Г — Зображення природи в художньому творі.</option><option value="Д">Д — Невеликий прозовий твір про одну або кілька подій із життя персонажів.</option><option value="Е">Е — Основна думка художнього твору.</option></select></span></div>
+<div class="match-row" data-answer="Г"><span class="term">2. Пейзаж</span><span class="pick"><select class="control" aria-label="Пейзаж"><option value="">обери…</option><option value="А">А — Розмова двох або кількох персонажів.</option><option value="Б">Б — Опис зовнішності персонажа.</option><option value="В">В — Те, про що розповідається у творі.</option><option value="Г">Г — Зображення природи в художньому творі.</option><option value="Д">Д — Невеликий прозовий твір про одну або кілька подій із життя персонажів.</option><option value="Е">Е — Основна думка художнього твору.</option></select></span></div>
+<div class="match-row" data-answer="А"><span class="term">3. Діалог</span><span class="pick"><select class="control" aria-label="Діалог"><option value="">обери…</option><option value="А">А — Розмова двох або кількох персонажів.</option><option value="Б">Б — Опис зовнішності персонажа.</option><option value="В">В — Те, про що розповідається у творі.</option><option value="Г">Г — Зображення природи в художньому творі.</option><option value="Д">Д — Невеликий прозовий твір про одну або кілька подій із життя персонажів.</option><option value="Е">Е — Основна думка художнього твору.</option></select></span></div>
+<div class="match-row" data-answer="В"><span class="term">4. Тема</span><span class="pick"><select class="control" aria-label="Тема"><option value="">обери…</option><option value="А">А — Розмова двох або кількох персонажів.</option><option value="Б">Б — Опис зовнішності персонажа.</option><option value="В">В — Те, про що розповідається у творі.</option><option value="Г">Г — Зображення природи в художньому творі.</option><option value="Д">Д — Невеликий прозовий твір про одну або кілька подій із життя персонажів.</option><option value="Е">Е — Основна думка художнього твору.</option></select></span></div>
+<div class="match-row" data-answer="Е"><span class="term">5. Ідея</span><span class="pick"><select class="control" aria-label="Ідея"><option value="">обери…</option><option value="А">А — Розмова двох або кількох персонажів.</option><option value="Б">Б — Опис зовнішності персонажа.</option><option value="В">В — Те, про що розповідається у творі.</option><option value="Г">Г — Зображення природи в художньому творі.</option><option value="Д">Д — Невеликий прозовий твір про одну або кілька подій із життя персонажів.</option><option value="Е">Е — Основна думка художнього твору.</option></select></span></div>
+</section>
+
+<section class="task" data-type="essay" data-n="4">
+<div class="essay-block">
+<div class="task-head">
+<h2><span class="num">Завдання 4.</span> <span class="task-title">Поміркуй і напиши</span></h2>
+<span class="badge">перевіряє вчитель</span>
+</div>
+<div class="problem">
+<p><b>Чи має сильніший захищати слабшого? Обґрунтуй свою думку, наведи приклад із твору «Мауглі» та поясни, чому це питання важливе для сучасних людей. Напиши 4–6 речень.</b></p>
+
+<p class="hint">На мою думку, справжня сила людини виявляється в тому, що...</p>
+</div>
+<textarea class="control" rows="8" aria-label="Відповідь на завдання 4" placeholder="Напиши тут свою думку…"></textarea>
+</div>
+</section>
+
+<div class="check-row print:hidden" data-html2canvas-ignore="true">
+<button type="button" class="btn btn-primary" id="btnCheck">Перевірити тестові завдання</button>
+<p class="check-note">Автоматично перевіряються завдання 1–3. Завдання 4 оцінює вчитель.</p>
+</div>
+<section class="result" id="result" aria-live="polite" hidden></section>
+<p class="teacher paper-only">Бали за завдання 4: ________ &nbsp;&nbsp;&nbsp; Оцінка: ________ &nbsp;&nbsp;&nbsp; Підпис учителя: ________</p>
+</main>
+
+<nav class="actions print:hidden" aria-label="Дії з аркушем">
+<button type="button" class="btn" id="btnPrint">Роздрукувати / Зберегти в PDF</button>
+<button type="button" class="btn" id="btnPng">Зберегти в PNG</button>
+<button type="button" class="btn" id="btnTxt">Зберегти в TXT</button>
+<button type="button" class="btn btn-ghost" id="btnClear">Очистити аркуш</button>
+<p class="actions-note">Відповіді зберігаються в цьому браузері, доки не натиснеш «Очистити аркуш». Якщо файл не завантажується з Viber чи Telegram, відкрий сторінку в Chrome або Safari.</p>
+</nav>
+<div class="toast print:hidden" id="toast" role="status" aria-live="polite"></div>
+
+<script type="text/plain" id="source">
+ТЕМА: Кіплінг "Мауглі"
+ПРЕДМЕТ: Зарубіжна література
+КЛАС: 5
+ІНСТРУКЦІЯ: Вирушай у захопливу подорож джунглями! Пригадай прочитане, виконай завдання та вислови власну думку.
+
+== ТЕСТИ ==
+1. Хто прийняв маленького Мауглі у свою родину?
+А) Ведмеді
+*Б) Вовки
+В) Мавпи
+Г) Тигри
+
+2. Що означає ім’я Мауглі у творі Кіплінга?
+А) Сміливець
+Б) Вовченя
+В) Мисливець
+*Г) Жабеня
+
+3. Хто був ватажком вовчої зграї?
+*А) Акела
+Б) Шер-Хан
+В) Табакі
+Г) Рама
+
+4. Що мешканці джунглів називали Червоною Квіткою?
+А) Тропічну рослину
+Б) Сонце
+*В) Вогонь
+Г) Коштовний камінь
+
+5. Що забороняв Закон Джунглів?
+А) Навчати дитинчат полювати
+*Б) Полювати на людину
+В) Допомагати іншим тваринам
+Г) Збиратися на раду
+
+6. Як Мауглі вдалося перемогти Шер-Хана?
+А) Він заманив тигра в печеру.
+Б) Він спіймав тигра в сітку.
+В) Він вигнав тигра за допомогою вогню.
+*Г) Він використав стадо буйволів.
+
+== ПРОПУСКИ ==
+Одного разу Мауглі викрали мавпи — [Бандар-Логи]. Звістку про викрадення допоміг передати [шуліка]. Місцем полону хлопчика стали [руїни] стародавнього міста. На допомогу Мауглі поспішили його друзі: ведмідь [Балу] та чорна пантера [Багіра]. Важливу роль у порятунку хлопчика відіграв могутній пітон [Каа].
+Зайві слова: папуга, болото
+
+== ВІДПОВІДНОСТІ ==
+Оповідання = Невеликий прозовий твір про одну або кілька подій із життя персонажів.
+Пейзаж = Зображення природи в художньому творі.
+Діалог = Розмова двох або кількох персонажів.
+Тема = Те, про що розповідається у творі.
+Ідея = Основна думка художнього твору.
+Зайве: Опис зовнішності персонажа.
+
+== ДУМКА ==
+Чи має сильніший захищати слабшого? Обґрунтуй свою думку, наведи приклад із твору «Мауглі» та поясни, чому це питання важливе для сучасних людей. Напиши 4–6 речень.
+Підказка: На мою думку, справжня сила людини виявляється в тому, що...
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  const H2C_SOURCES = [
+    'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+    'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+  ];
+  const H2C_SRI = 'sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==';
+  const PAGE_TITLE = document.title;
+  const PREVIEW = document.documentElement.hasAttribute('data-preview');
+  const STORE_KEY = 'arkush-' + document.body.dataset.id;
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const textOf = el => el.textContent.replace(/\s+/g, ' ').trim();
+
+  const sheet = $('#sheet');
+  const resultBox = $('#result');
+  const btnCheck = $('#btnCheck');
+  const btnClear = $('#btnClear');
+  const tasks = $$('.task', sheet);
+  const autoTasks = tasks.filter(t => t.dataset.type !== 'essay').map(t => Number(t.dataset.n));
+  const essayTasks = tasks.filter(t => t.dataset.type === 'essay').map(t => Number(t.dataset.n));
+
+  let state = { attempts: 0, first: null, checked: false };
+  let confirmIncomplete = false;
+
+  /* ---------- Текстові копії полів (для друку та PNG) ---------- */
+  const controls = $$('.control', sheet);
+  controls.forEach(el => {
+    const mirror = document.createElement(el.tagName === 'TEXTAREA' ? 'div' : 'span');
+    mirror.className = el.tagName === 'TEXTAREA' ? 'mirror mirror-essay' : 'mirror';
+    el.after(mirror);
+  });
+
+  const formatDate = value => value.split('-').reverse().join('.');
+
+  function valueText(el) {
+    if (el.tagName === 'SELECT') return el.value ? el.options[el.selectedIndex].text : '';
+    if (el.type === 'date') return formatDate(el.value);
+    return el.value;
+  }
+
+  function syncMirror(el) {
+    const mirror = el.nextElementSibling;
+    const value = valueText(el);
+    const empty = !value.trim();
+    mirror.classList.toggle('empty', empty);
+    if (empty && el.tagName === 'TEXTAREA') mirror.innerHTML = '<i></i>'.repeat(7);
+    else mirror.textContent = empty ? '' : value;
+  }
+
+  function syncRadios() {
+    $$('.opt', sheet).forEach(label => label.classList.toggle('selected', $('input', label).checked));
+  }
+
+  function updateBank() {
+    tasks.filter(t => t.dataset.type === 'gap').forEach(task => {
+      const used = $$('select', task).map(s => s.value.replace(/\s+/g, ' ').trim());
+      $$('.chip', task).forEach(chip => chip.classList.toggle('used', used.includes(textOf(chip))));
+    });
+  }
+
+  function syncAll() {
+    controls.forEach(syncMirror);
+    syncRadios();
+    updateBank();
+  }
+
+  /* ---------- Перевірка ---------- */
+  const items = [];
+  tasks.forEach(task => {
+    const n = Number(task.dataset.n);
+    const type = task.dataset.type;
+    const add = (el, value) => items.push({ n, type, el, value });
+    if (type === 'test') $$('.q', task).forEach(el => add(el, () => ($('input:checked', el) || {}).value || ''));
+    if (type === 'gap') $$('.gap', task).forEach(el => add(el, () => $('select', el).value));
+    if (type === 'match') $$('.match-row', task).forEach(el => add(el, () => $('select', el).value));
+  });
+
+  function getScore() {
+    const got = {};
+    const max = {};
+    autoTasks.forEach(n => { got[n] = 0; max[n] = 0; });
+    let total = 0;
+    items.forEach(item => {
+      max[item.n]++;
+      if (item.value() === item.el.dataset.answer) { got[item.n]++; total++; }
+    });
+    return { got, max, total, of: items.length };
+  }
+
+  function addNote(parent, className, text) {
+    const note = document.createElement('span');
+    note.className = className;
+    note.textContent = text;
+    parent.appendChild(note);
+  }
+
+  function clearMarks() {
+    $$('.tag, .verdict', sheet).forEach(n => n.remove());
+    $$('.ok, .bad, .is-ok, .is-bad', sheet).forEach(n => n.classList.remove('ok', 'bad', 'is-ok', 'is-bad'));
+    $$('[data-score]').forEach(badge => {
+      badge.textContent = badge.dataset.default;
+      badge.classList.remove('scored');
+    });
+  }
+
+  function showMarks() {
+    clearMarks();
+    items.forEach(item => {
+      const value = item.value();
+      const answer = item.el.dataset.answer;
+      const right = value === answer;
+      item.el.classList.add(right ? 'is-ok' : 'is-bad');
+
+      if (item.type === 'test') {
+        $$('.opt', item.el).forEach(label => {
+          const input = $('input', label);
+          if (input.value === answer) {
+            label.classList.add('ok');
+            addNote($('.opt-body', label), 'tag', right ? '✓ Правильно' : '✓ Правильна відповідь');
+          } else if (input.checked) {
+            label.classList.add('bad');
+            addNote($('.opt-body', label), 'tag', '✗ Помилка');
+          }
+        });
+        if (!value) addNote(item.el, 'verdict bad', '✗ Без відповіді');
+      } else {
+        const holder = item.type === 'gap' ? item.el : $('.pick', item.el);
+        addNote(holder, right ? 'verdict ok' : 'verdict bad', right ? '✓' : '✗ правильно: ' + answer);
+      }
+    });
+
+    const score = getScore();
+    $$('[data-score]').forEach(badge => {
+      const n = Number(badge.dataset.score);
+      badge.textContent = score.got[n] + ' із ' + score.max[n];
+      badge.classList.add('scored');
+    });
+  }
+
+  function renderResult() {
+    const s = getScore();
+    const share = s.total / s.of;
+    const cheer = share >= 0.9 ? 'Чудова робота!'
+      : share >= 0.6 ? 'Гарний результат! Переглянь позначені помилки.'
+      : 'Є над чим попрацювати: переглянь правильні відповіді та перечитай параграф.';
+    const emptyEssay = $$('textarea', sheet).some(t => !t.value.trim());
+
+    resultBox.className = 'result';
+    resultBox.innerHTML =
+      `<p class="result-title">Результат самоперевірки: <b>${s.total} із ${s.of}</b></p>` +
+      `<p>${autoTasks.map(n => `Завдання ${n}: ${s.got[n]} із ${s.max[n]}`).join(' · ')}</p>` +
+      (essayTasks.length ? `<p>Завдання ${essayTasks.join(', ')}: <b>перевіряє вчитель</b>${emptyEssay ? ' (є порожня відповідь)' : ''}.</p>` : '') +
+      (state.attempts > 1 ? `<p>Перевірка № ${Number(state.attempts)}. З першої спроби: ${Number(state.first)} із ${s.of}.</p>` : '') +
+      `<p>${cheer}</p>`;
+    resultBox.hidden = false;
+  }
+
+  function resetCheckButton() {
+    confirmIncomplete = false;
+    if (btnCheck) btnCheck.textContent = 'Перевірити тестові завдання';
+  }
+
+  if (btnCheck) btnCheck.addEventListener('click', () => {
+    const missing = items.filter(item => !item.value());
+    if (missing.length && !confirmIncomplete) {
+      confirmIncomplete = true;
+      missing.forEach(item => item.el.classList.add('missing'));
+      btnCheck.textContent = 'Перевірити все одно';
+      toast('Ще без відповіді: ' + missing.length + '. Доповни або натисни «Перевірити все одно».');
+      missing[0].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    resetCheckButton();
+    $('#toast').classList.remove('show');
+    $$('.missing', sheet).forEach(n => n.classList.remove('missing'));
+    if (!state.checked) {
+      state.attempts++;
+      if (state.first === null) state.first = getScore().total;
+      state.checked = true;
+    }
+    showMarks();
+    renderResult();
+    save();
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  /* ---------- Зміни відповідей та автозбереження ---------- */
+  function onEdit(event) {
+    const el = event.target;
+    if (el.classList.contains('control')) syncMirror(el);
+    if (el.type === 'radio') syncRadios();
+
+    const task = el.closest('.task');
+    if (task && task.dataset.type !== 'essay') {
+      updateBank();
+      if (confirmIncomplete) resetCheckButton();
+      const block = el.closest('.q, .gap, .match-row');
+      if (block) block.classList.remove('missing');
+      if (state.checked) {
+        state.checked = false;
+        clearMarks();
+        resultBox.className = 'result stale screen-only';
+        resultBox.textContent = 'Відповіді змінено. Натисни «Перевірити тестові завдання» ще раз.';
+      }
+    } else if (task && state.checked) {
+      renderResult();
+    }
+    scheduleSave();
+  }
+  sheet.addEventListener('input', onEdit);
+  sheet.addEventListener('change', onEdit);
+
+  let saveTimer = null;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    if (PREVIEW) return;
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        values: controls.map(el => el.value),
+        radios: $$('input[type=radio]:checked', sheet).map(i => [i.name, i.value]),
+        state
+      }));
+    } catch (e) { /* сховище недоступне — аркуш працює й без нього */ }
+  }
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 250);
+  }
+  window.addEventListener('pagehide', () => { if (saveTimer) save(); });
+
+  function restore() {
+    if (PREVIEW) return;
+    try {
+      const data = JSON.parse(localStorage.getItem(STORE_KEY));
+      if (!data) return;
+      data.values.forEach((value, i) => { if (controls[i]) controls[i].value = value; });
+      data.radios.forEach(([name, value]) => {
+        const input = $(`input[name="${name}"][value="${value}"]`);
+        if (input) input.checked = true;
+      });
+      Object.assign(state, data.state);
+    } catch (e) { /* немає збережених даних */ }
+  }
+
+  /* ---------- Допоміжне ---------- */
+  function today() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function fileBase() {
+    const safe = s => s.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '').trim().replace(/[.,;\s]+$/, '');
+    const surname = safe($('#studentName').value.trim().split(/\s+/)[0] || '') || 'учень';
+    const cls = safe($('#studentClass').value).replace(/\s+/g, '');
+    return [surname, cls, document.body.dataset.short].filter(Boolean).join('_');
+  }
+
+  const nameReminder = () => $('#studentName').value.trim() ? '' : ' Не забудь вписати своє прізвище!';
+
+  let toastTimer;
+  function toast(message, ms = 4500) {
+    const box = $('#toast');
+    box.textContent = message;
+    box.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => box.classList.remove('show'), ms);
+  }
+
+  function download(blob, fileName) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  /* ---------- Друк / PDF ---------- */
+  $('#btnPrint').addEventListener('click', () => { syncAll(); window.print(); });
+  window.addEventListener('beforeprint', () => { syncAll(); document.title = fileBase(); });
+  window.addEventListener('afterprint', () => { document.title = PAGE_TITLE; });
+
+  /* ---------- PNG ---------- */
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.integrity = H2C_SRI;
+      script.crossOrigin = 'anonymous';
+      script.onload = resolve;
+      script.onerror = () => { script.remove(); reject(new Error(src)); };
+      document.head.appendChild(script);
+    });
+  }
+
+  async function getHtml2canvas() {
+    for (const src of H2C_SOURCES) {
+      if (window.html2canvas) break;
+      try { await loadScript(src); } catch (e) { /* пробуємо наступне джерело */ }
+    }
+    if (!window.html2canvas) throw new Error('html2canvas недоступна');
+    return window.html2canvas;
+  }
+
+  $('#btnPng').addEventListener('click', async event => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    toast('Готую зображення…', 30000);
+    try {
+      const html2canvas = await getHtml2canvas();
+      syncAll();
+      const height = Math.max(3400, sheet.scrollHeight * sheet.offsetWidth / 794);
+      const canvas = await html2canvas(sheet, {
+        scale: Math.min(2, Math.sqrt(16e6 / (794 * height))),
+        backgroundColor: '#ffffff',
+        windowWidth: 1000,
+        logging: false,
+        onclone: doc => doc.documentElement.classList.add('exporting')
+      });
+      const blob = await new Promise((resolve, reject) =>
+        canvas.toBlob(b => b ? resolve(b) : reject(new Error('toBlob')), 'image/png'));
+      const fileName = fileBase() + '.png';
+      download(blob, fileName);
+      toast('Зображення створено: ' + fileName + '.' + nameReminder());
+    } catch (error) {
+      console.error(error);
+      toast('Не вдалося створити PNG. Перевір інтернет або скористайся кнопкою «Роздрукувати / Зберегти в PDF».', 7000);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  /* ---------- TXT ---------- */
+  function buildText() {
+    const s = getScore();
+    const line = '-'.repeat(60);
+    const value = id => $('#' + id).value.trim();
+    const mark = el => {
+      if (!state.checked) return '';
+      return el.classList.contains('is-ok') ? '  [правильно]' : '  [помилка; правильно: ' + el.dataset.answer + ']';
+    };
+
+    const out = [
+      textOf($('.eyebrow')).toUpperCase(),
+      'Тема: ' + textOf($('h1')),
+      '='.repeat(60),
+      'Прізвище та ім’я: ' + (value('studentName') || '—'),
+      'Клас: ' + (value('studentClass') || '—'),
+      'Дата: ' + (formatDate(value('workDate')) || '—')
+    ];
+
+    if (items.length) {
+      out.push(line);
+      if (state.checked) {
+        out.push(`РЕЗУЛЬТАТ САМОПЕРЕВІРКИ: ${s.total} із ${s.of}`);
+        autoTasks.forEach(n => out.push(`  Завдання ${n}: ${s.got[n]} із ${s.max[n]}`));
+      } else {
+        out.push('РЕЗУЛЬТАТ САМОПЕРЕВІРКИ: ' + (state.attempts ? 'відповіді змінено після перевірки' : 'перевірку не проводили'));
+      }
+      if (state.attempts > 1 || (state.attempts && !state.checked)) {
+        out.push(`  Кількість перевірок: ${state.attempts}; з першої спроби: ${state.first} із ${s.of}`);
+      }
+    }
+
+    tasks.forEach(task => {
+      out.push(line, `ЗАВДАННЯ ${task.dataset.n}. ${textOf($('.task-title', task))}`, '');
+      if (task.dataset.type === 'test') {
+        $$('.q', task).forEach(q => {
+          const input = $('input:checked', q);
+          const picked = input ? input.value + ') ' + textOf($('.opt-text', input.closest('.opt'))) : '—';
+          out.push(textOf($('.q-text', q)), '   Відповідь: ' + picked + mark(q));
+        });
+      }
+      if (task.dataset.type === 'gap') {
+        const gaps = $$('.gap', task);
+        let index = 0;
+        $$('.cloze', task).forEach(paragraph => {
+          const copy = paragraph.cloneNode(true);
+          $$('.gap', copy).forEach(gap => {
+            const word = $('select', gaps[index]).value;
+            gap.replaceWith(`(${++index}) [${word || '______'}]`);
+          });
+          out.push(textOf(copy));
+        });
+        out.push('');
+        gaps.forEach((gap, i) => out.push(`   ${i + 1}) ${$('select', gap).value || '—'}${mark(gap)}`));
+      }
+      if (task.dataset.type === 'match') {
+        $$('.match-row', task).forEach(row => {
+          out.push(textOf($('.term', row)) + ' → ' + (valueText($('select', row)) || '—') + mark(row));
+        });
+      }
+      if (task.dataset.type === 'essay') {
+        $$('.problem p:not(.hint)', task).forEach(p => out.push(textOf(p)));
+        out.push('', 'Відповідь учня:', $('textarea', task).value.trim() || '(відповіді немає)');
+      }
+    });
+
+    out.push('', line);
+    if (essayTasks.length) out.push('Бали за завдання ' + essayTasks.join(', ') + ': ______    Оцінка: ______', '');
+    return '\uFEFF' + out.join('\n').replace(/\r?\n/g, '\r\n');
+  }
+
+  $('#btnTxt').addEventListener('click', () => {
+    const fileName = fileBase() + '.txt';
+    download(new Blob([buildText()], { type: 'text/plain;charset=utf-8' }), fileName);
+    toast('Текстовий файл створено: ' + fileName + '.' + nameReminder());
+  });
+
+  /* ---------- Очищення ---------- */
+  let clearArmed = null;
+  function disarmClear() {
+    clearTimeout(clearArmed);
+    clearArmed = null;
+    btnClear.textContent = 'Очистити аркуш';
+    btnClear.classList.remove('armed');
+  }
+  btnClear.addEventListener('click', () => {
+    if (!clearArmed) {
+      btnClear.textContent = 'Точно очистити? Натисни ще раз';
+      btnClear.classList.add('armed');
+      clearArmed = setTimeout(disarmClear, 4000);
+      return;
+    }
+    disarmClear();
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    controls.forEach(el => { el.value = el.id === 'studentClass' ? el.defaultValue : el.id === 'workDate' ? today() : ''; });
+    $$('input[type=radio]', sheet).forEach(i => { i.checked = false; });
+    state = { attempts: 0, first: null, checked: false };
+    clearMarks();
+    resetCheckButton();
+    $$('.missing', sheet).forEach(n => n.classList.remove('missing'));
+    resultBox.hidden = true;
+    syncAll();
+    try { if (!PREVIEW) localStorage.removeItem(STORE_KEY); } catch (e) { /* ігноруємо */ }
+    toast('Аркуш очищено.');
+  });
+
+  /* ---------- Запуск ---------- */
+  $$('[data-score]').forEach(badge => { badge.dataset.default = badge.textContent; });
+  $('#workDate').value = today();
+  restore();
+  syncAll();
+  if (state.checked && items.length) { showMarks(); renderResult(); }
+  window.addEventListener('pageshow', syncAll);
+})();
+</script>
+</body>
+</html>
